@@ -1,0 +1,341 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avinash Acharya — Portfolio</title>
+  <meta name="description" content="Avinash Acharya | Fresher Portfolio — Software Developer &amp; Web Developer" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f1724;
+      --bg-2: #071126;
+      --accent: #6ee7b7;
+      --accent2: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;font-family:Inter,system-ui,Arial;color:#e6eef8;background:linear-gradient(160deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;overflow-x:hidden;
+    }
+    /* container */
+    .wrap{max-width:var(--maxw);margin:40px auto;padding:28px}/* header / nav */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#022; font-weight:800;box-shadow:0 6px 30px rgba(124,58,237,0.18), 0 2px 6px rgba(0,0,0,0.6)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+nav a{color:#d9edf0;text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .25s;font-weight:600}
+nav a:hover{transform:translateY(-3px);background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));box-shadow:0 6px 20px rgba(124,58,237,0.08)}
+.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#021022;padding:10px 14px;border-radius:12px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;margin-top:36px}
+.intro h1{font-size:38px;margin:0 0 8px 0;line-height:1.02}
+.hi{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#9fc9d8;margin-bottom:12px}
+.hero p{color:#cfeaf3;margin-top:6px}
+.badges{display:flex;gap:10px;margin-top:18px}
+.badge{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:8px 12px;border-radius:999px;font-weight:600}
+
+/* card with glowing image */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.55);border:1px solid rgba(255,255,255,0.03)}
+.profile{display:flex;flex-direction:column;align-items:center;gap:12px}
+.avatar{width:240px;height:240px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 20px 60px rgba(124,58,237,0.12)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen}
+.glow{position:absolute;inset:0;filter:blur(28px);opacity:.6}
+
+/* sections */
+section{margin-top:48px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+h2{margin:0;color:#eaf7ff}
+.muted{color:#92b9c8}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.proj{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);transition:transform .3s}
+.proj:hover{transform:translateY(-8px)}
+.proj h3{margin:6px 0}
+.tech{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:12px}
+.tl-item{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border-left:4px solid rgba(110,231,183,0.12)}
+
+/* skills */
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+.skill{flex:1 1 150px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px}
+.meter{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;margin-top:8px;overflow:hidden}
+.meter > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf7ff}
+button.send{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;padding:12px;border-radius:12px;font-weight:700}
+
+/* footer */
+footer{margin-top:40px;text-align:center;color:#9fc9d8;padding:18px}
+
+/* small screens */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .profile{flex-direction:row;gap:16px}
+  .avatar{width:160px;height:160px}
+  .contact{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+
+/* subtle entrance */
+.reveal{opacity:0;transform:translateY(12px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* slide gallery */
+.slider{position:relative;overflow:hidden;border-radius:12px}
+.slides{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;padding:18px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dot{width:10px;height:10px;border-radius:10px;background:rgba(255,255,255,0.08)}
+.dot.active{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AA</div>
+        <div>
+          <div style="font-weight:800">Avinash Acharya</div>
+          <div style="font-size:13px;color:#9fc9d8">Fresher — Software Developer</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <!--<div class="cta">Download CV</div>-->
+    </header><main>
+  <section id="home" class="hero reveal">
+    <div class="intro">
+      <div class="tag">Hi, I'm</div>
+      <h1><span class="hi">Avinash Acharya</span><br><small style="font-size:16px;color:#9fc9d8">B.E. Computer Science and Engineering— NMAM Institute of Technology</small></h1>
+      <!--<p>Fresher web & software developer. Enthusiastic about cloud, DevOps and intuitive web experiences. Passionate about building clean interfaces and performant systems.</p> -->
+
+      <div class="badges">
+        <div class="badge">Open to work</div>
+        <div class="badge">Interested: Software Dev, Testing</div>
+        <div class="badge">AWS | DevOps | Web</div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;gap:12px">
+       <!---<a class="cta" href="#contact">Hire Me</a>-->
+        <a class="cta" href="#projects">See Projects</a>
+      </div>
+    </div>
+
+    <aside class="card profile">
+      <div class="avatar">
+        <!-- placeholder image: replace with your photo by changing src -->
+        <img src="your-photo.jpeg" alt="Avinash Avatar">
+        <div class="glow" style="background:radial-gradient(circle at 20% 20%, rgba(123, 126, 125, 0.951), transparent 10%), radial-gradient(circle at 80% 80%, rgba(124,58,237,0.20), transparent 10%);"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:6px">
+        <div style="font-weight:700">Avinash Acharya</div>
+        <div class="muted" style="font-size:13px">• avinashacharya121@gmail.com</div>
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">
+          <a class="badge" href="https://www.linkedin.com/in/avinash-acharya-3b538426a" target="_blank">LinkedIn</a>
+          <a class="badge" href="https://github.com/AvinashAchar" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Personal Projects</h2>
+    <p class="muted">Selected projects from resume and internships.</p>
+    <div class="projects">
+      <div class="proj">
+        <h3>Vehicle Damage Assessment System</h3>
+        <p>Web app that classifies vehicle damage and estimates repair cost using deep learning.</p>
+        <div class="tech">
+          <div class="chip">Python</div><div class="chip">Flask</div><div class="chip">PyTorch</div><div class="chip">TensorFlow</div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <h3>Music Player App (Android)</h3>
+        <p>Android music player with play/pause, shuffle, and library management. Built with Java & Android Studio.</p>
+        <div class="tech">
+          <div class="chip">Java</div><div class="chip">Android Studio</div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <h3>Food Ordering System (Internship)</h3>
+        <p>Full-stack food ordering system with PHP & MySQL backend and responsive frontend.</p>
+        <div class="tech"><div class="chip">HTML/CSS</div><div class="chip">JS</div><div class="chip">PHP</div><div class="chip">MySQL</div></div>
+      </div>
+
+      <div class="proj">
+        <h3>DevOps & Cloud Work</h3>
+        <p>Hands-on AWS: EC2, S3, RDS, IAM, Lambda, CloudWatch and Route 53 (MicroDegree coursework & labs).</p>
+        <div class="tech"><div class="chip">AWS</div><div class="chip">CI/CD</div><div class="chip">Terraform (ex)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="grid-2">
+      <div>
+        <h2>Internships & Experience</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <strong>MicroDegree, Bengaluru — DevOps + Cloud (Remote)</strong>
+            <div class="muted">Jan 2025 - May 2025</div>
+            <p>Practical experience with EC2, VPC, S3, RDS, IAM, Lambda, CloudWatch & Route 53.</p>
+          </div>
+
+          <div class="tl-item">
+            <strong>SYNC INTERN'S — Web Development (Remote)</strong>
+            <div class="muted">Aug 2023 - Sep 2023</div>
+            <p>Responsive web experiences and real-world assignments.</p>
+          </div>
+
+          <div class="tl-item">
+            <strong>Vitvara Technology — Web Development</strong>
+            <div class="muted">Aug 2021 - Sep 2021</div>
+            <p>Built a food ordering system using HTML/CSS/JS + PHP & MySQL backend.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Education & Certifications</h2>
+        <div style="margin-top:12px">
+          <div class="tl-item">
+            <strong>NMAM Institute of Technology, Nitte — B.E. CSE</strong>
+            <div class="muted">Graduated 2024</div>
+          </div>
+
+          <div class="tl-item" style="margin-top:10px">
+            <strong>NRAM Polytechnic — Diploma</strong>
+            <div class="muted">2021</div>
+          </div>
+
+          <div class="tl-item" style="margin-top:10px">
+            <strong>Certifications</strong>
+            <div class="muted">MySQL Bootcamp • AWS MicroDegree</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2>Technical Skills</h2>
+    <div class="skills" style="margin-top:12px">
+      <div class="skill">
+        <strong>Languages</strong>
+        <div class="muted">C, Java, Python, C++, SQL, HTML, CSS, JavaScript</div>
+        <div class="meter" aria-hidden><span style="width:90%"></span></div>
+      </div>
+
+      <div class="skill">
+        <strong>Web & Tools</strong>
+        <div class="muted">SDLC,STLC, Git, VS Code, XAMPP, MySQL</div>
+        <div class="meter" aria-hidden><span style="width:82%"></span></div>
+      </div>
+
+      <div class="skill">
+        <strong>Cloud & DevOps</strong>
+        <div class="muted">AWS, CI/CD, Linux</div>
+        <div class="meter" aria-hidden><span style="width:70%"></span></div>
+      </div>
+    </div>
+
+    <!--<div style="margin-top:20px">
+      <h3>Gallery</h3>
+      <div class="slider card" style="margin-top:12px">
+        <div class="slides" id="slides">
+          <div class="slide"><strong>Project Screenshot 1</strong><p class="muted">Rep.</p></div>
+          <div class="slide"><strong>Project Screenshot 2</strong><p class="muted">Replace with your screenshots.</p></div>
+          <div class="slide"><strong>Project Screenshot 3</strong><p class="muted">Replace with your screenshots.</p></div>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>-->
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p class="muted">Available for full-time roles. Reach out — I'll reply quickly.</p>
+    <div class="contact" style="margin-top:12px">
+      <div>
+        <input placeholder="Your name" id="name">
+        <input placeholder="Your email" id="email" style="margin-top:8px">
+        <input placeholder="Subject" id="subject" style="margin-top:8px">
+      </div>
+      <div>
+        <textarea rows="6" placeholder="Message" id="message"></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px">
+          <button class="send" id="sendBtn">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div>Built with ❤️ — Avinash Acharya <!---- <span class="muted">Based on uploaded CV</span></div>-->
+    <div style="margin-top:8px;font-size:13px">Links: <a href="https://www.linkedin.com/in/avinash-acharya-3b538426a" target="_blank">LinkedIn</a> • <a href="https://github.com/AvinashAchar" target="_blank">GitHub</a></div>
+  </footer>
+</main>
+
+  </div>  <script>
+    // Smooth reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      })
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // Slider
+    const slides = document.getElementById('slides');
+    const dots = document.getElementById('dots');
+    let idx = 0;
+    const slideCount = slides.children.length;
+    for(let i=0;i<slideCount;i++){
+      const d = document.createElement('div'); d.className='dot'+(i===0? ' active':''); d.classList.add('dot'); d.dataset.i = i; dots.appendChild(d);
+      d.addEventListener('click', ()=>{ idx = i; update();});
+    }
+    function update(){
+      slides.style.transform = 'translateX(-${idx*100}%)';
+      [...dots.children].forEach((d,ii)=> d.classList.toggle('active', ii===idx));
+    }
+    setInterval(()=>{ idx=(idx+1)%slideCount; update(); }, 4000);
+
+    // Fake send handler
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value || 'Friend';
+      alert('Thanks ${name}! Message sent (demo). Replace with your backend or mailto link.');
+    });
+
+    // replace CV download link with data from file if available
+    document.querySelector('.cta').addEventListener('click', ()=>{
+      // try to download a file called Avinash_Resume.pdf if hosted next to this html
+      const link = document.createElement('a'); link.href = 'Avinash_Resume.pdf'; link.download='Avinash_Acharya_CV.pdf'; document.body.appendChild(link); link.click(); link.remove();
+    });
+  </script></body>
+</html>
